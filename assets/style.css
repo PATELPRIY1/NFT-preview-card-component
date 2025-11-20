@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+*,
+::after,
+::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --Very-Dark-Blue: hsl(217, 54%, 11%);
+  --Dark-Blue: hsl(216, 50%, 16%);
+  --Blue: hsl(215, 32%, 27%);
+  --Light-Blue: hsl(215, 51%, 70%);
+  --Cyan: hsl(178, 100%, 50%);
+  --White: hsl(0, 0%, 100%);
+  --Font-Family: "Outfit", sans-serif;
+}
+
+body {
+  font-family: var(--Font-Family);
+  background-color: var(--Very-Dark-Blue);
+  color: var(--White);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 0.95rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.card {
+  max-width: 300px;
+  background-color: var(--Dark-Blue); 
+  border-radius: 15px;
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  padding: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin-bottom: 2em;
+
+  .image {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .icon-view {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .image:hover .icon-view {
+    opacity: 1;
+  }
+
+  .image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background-color: rgba(0, 255, 247, 0.5);
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .image:hover::after {
+    opacity: 1;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: var(--Cyan);
+    }
+  }
+
+  .subtitle {
+    font-weight: 300;
+    color: var(--Light-Blue);
+    line-height: 1.5em;
+    margin-bottom: 1em;
+  }
+
+  .card-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .price {
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+
+      font-weight: 400;
+      color: var(--Cyan);
+
+      img {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    .time {
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+
+      img {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+
+  hr {
+    border: none;
+    height: 1px;
+    background-color: var(--Blue);
+    margin: 1em 0;
+  }
+
+  .creator {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+
+    .avatar {
+      border: 1px solid var(--White);
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      overflow: hidden;
+    }
+
+    p {
+      color: var(--Light-Blue);
+
+      span {
+        color: var(--White);
+        cursor: pointer;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: var(--Cyan);
+        }
+      }
+    }
+  }
+}
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
